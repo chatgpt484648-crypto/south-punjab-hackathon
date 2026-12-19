@@ -1,6 +1,6 @@
-# South Punjab Hackathon 2027 — Registration Site
+# Muzaffargarh Hackathon — Registration Site
 
-A production-ready registration website for **South Punjab Hackathon 2027** with a
+A production-ready registration website for the **Muzaffargarh Hackathon** with a
 manual payment flow (JazzCash / Easypaisa / Bank Transfer + payment-proof upload) and a
 hidden admin panel to verify payments and manage participants.
 
@@ -17,7 +17,7 @@ Built with Next.js 14 (App Router) + Tailwind CSS + Postgres. Deploys to Vercel 
 | Registration API | `POST /api/register` | Validates, blocks duplicate emails, stores the proof image |
 | Hidden admin | `/admin` | Password login, stats, search, filters, approve/reject, CSV export |
 | Admin APIs | `/api/admin/*` | Cookie session, all routes return 401 without it |
-| Event content | `src/config/event.ts` | Edit dates, venue, prizes, fee, numbers, contact |
+| Event content | `src/config/event.ts` | Edit name, dates, venue, prizes, fee, numbers, contact |
 
 Nothing links to `/admin` and `robots.txt` disallows it, so it stays hidden from visitors
 and search engines.
@@ -38,7 +38,7 @@ WooCommerce/WordPress, so this project implements the same flow natively:
 ## Deploy to Vercel (5 minutes)
 
 1. **Import the repo**: vercel.com → *Add New → Project* → pick
-   `chatgpt484648-crypto/south-punjab-hackathon`.
+   `chatgpt484648-crypto/south-punjab-hackathon` (repo name kept from the first build, the site itself is branded Muzaffargarh Hackathon).
 2. **Create the database**: in the project, go to *Storage → Create Database → Postgres*
    (Neon). Vercel injects `POSTGRES_URL` (or `DATABASE_URL`) automatically.
    The `registrations` table is created on the first request, no migration step needed.

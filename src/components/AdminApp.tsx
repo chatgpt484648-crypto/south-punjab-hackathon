@@ -136,9 +136,9 @@ export function AdminApp() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-ink px-5">
         <form onSubmit={login} className="w-full max-w-sm rounded-2xl bg-white p-7 shadow-soft">
-          <p className="eyebrow !text-forest">Restricted</p>
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink">Admin access</h1>
-          <p className="mt-1 text-[13px] text-ink/55">{event.edition} · registrations &amp; payments</p>
+          <p className="eyebrow !text-violet">Restricted</p>
+          <h1 className="mt-2 font-heading text-2xl font-semibold text-ink">Admin access</h1>
+          <p className="mt-1 text-[13px] text-ink/55">{event.name} · registrations &amp; payments</p>
           <label className="label mt-6" htmlFor="pw">Password</label>
           <input
             id="pw"
@@ -162,14 +162,14 @@ export function AdminApp() {
       <header className="border-b border-ink/10 bg-ink text-cream">
         <div className="container-x flex h-16 items-center justify-between">
           <div>
-            <p className="font-display text-[15px] font-semibold">{event.edition}</p>
-            <p className="text-[10.5px] uppercase tracking-[0.25em] text-gold">Admin dashboard</p>
+            <p className="font-heading text-[15px] font-semibold">{event.name}</p>
+            <p className="text-[10.5px] uppercase tracking-[0.25em] text-highlight">Admin dashboard</p>
           </div>
           <div className="flex items-center gap-2">
-            <a href="/api/admin/export" className="btn border border-white/25 !py-2 !px-4 !text-[12.5px] text-cream hover:border-gold hover:text-gold">
+            <a href="/api/admin/export" className="btn border border-white/25 !py-2 !px-4 !text-[12.5px] text-cream hover:border-gold hover:text-highlight">
               Export CSV
             </a>
-            <a href="/" className="hidden btn border border-white/25 !py-2 !px-4 !text-[12.5px] text-cream hover:border-gold hover:text-gold sm:inline-flex">
+            <a href="/" className="hidden btn border border-white/25 !py-2 !px-4 !text-[12.5px] text-cream hover:border-gold hover:text-highlight sm:inline-flex">
               View site
             </a>
             <button onClick={logout} className="btn bg-white/10 !py-2 !px-4 !text-[12.5px] text-cream hover:bg-white/20">
@@ -199,7 +199,7 @@ export function AdminApp() {
                 key={s}
                 onClick={() => setStatus(s)}
                 className={`rounded-full px-4 py-1.5 text-[12.5px] font-semibold capitalize transition ${
-                  status === s ? "bg-forest text-cream" : "border border-ink/15 text-ink/60 hover:border-ink/30"
+                  status === s ? "bg-violet text-cream" : "border border-ink/15 text-ink/60 hover:border-ink/30"
                 }`}
               >
                 {s}
@@ -215,7 +215,7 @@ export function AdminApp() {
         </div>
 
         {notice && (
-          <p className="mt-4 rounded-lg bg-forest/10 px-3 py-2 text-[13px] font-medium text-forest">{notice}</p>
+          <p className="mt-4 rounded-lg bg-violet/10 px-3 py-2 text-[13px] font-medium text-violet">{notice}</p>
         )}
 
         <div className="mt-4 overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-soft">
@@ -259,7 +259,7 @@ export function AdminApp() {
                       {new Date(r.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
                     </td>
                     <td className="px-4 py-3 text-right">
-                      <button onClick={() => setSelected(r)} className="text-[12.5px] font-semibold text-forest hover:underline">
+                      <button onClick={() => setSelected(r)} className="text-[12.5px] font-semibold text-violet hover:underline">
                         View
                       </button>
                     </td>
@@ -284,7 +284,7 @@ export function AdminApp() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-ink/40">{selected.id}</p>
-                <h2 className="mt-1 font-display text-2xl font-semibold text-ink">{selected.full_name}</h2>
+                <h2 className="mt-1 font-heading text-2xl font-semibold text-ink">{selected.full_name}</h2>
                 <p className="text-[13px] text-ink/55">{selected.institute}</p>
               </div>
               <button onClick={() => setSelected(null)} className="rounded-full border border-ink/15 px-2.5 py-1 text-ink/50 hover:border-ink/40">
@@ -332,7 +332,7 @@ export function AdminApp() {
                     alt="Payment proof"
                     className="mt-2 max-h-80 w-full rounded-xl border border-ink/10 object-contain"
                   />
-                  <span className="mt-1 inline-block text-[12px] font-semibold text-forest hover:underline">Open full size</span>
+                  <span className="mt-1 inline-block text-[12px] font-semibold text-violet hover:underline">Open full size</span>
                 </a>
               ) : (
                 <p className="mt-2 text-[13px] text-ink/45">No screenshot uploaded.</p>
@@ -371,9 +371,9 @@ function Stat({ label, value, tone, small }: { label: string; value: number | st
     <div className="rounded-2xl border border-ink/10 bg-white px-5 py-4 shadow-soft">
       <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/45">{label}</p>
       <p
-        className={`mt-1 font-display font-semibold ${
+        className={`mt-1 font-heading font-semibold ${
           small ? "text-xl" : "text-3xl"
-        } ${tone === "good" ? "text-emerald-700" : tone === "warn" ? "text-amber-700" : "text-forest"}`}
+        } ${tone === "good" ? "text-emerald-700" : tone === "warn" ? "text-amber-700" : "text-violet"}`}
       >
         {value}
       </p>

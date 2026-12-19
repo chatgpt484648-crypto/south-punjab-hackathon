@@ -35,6 +35,13 @@ WooCommerce/WordPress, so this project implements the same flow natively:
 4. You open `/admin`, compare the screenshot and TID, and click **Approve payment**
    (or **Reject**). Stats and CSV export update instantly.
 
+## Live deployment
+
+- **Site:** https://muzaffargarh-hackathon.vercel.app
+- **Hidden admin:** https://muzaffargarh-hackathon.vercel.app/admin (password set in `ADMIN_PASSWORD`)
+- **Database:** Neon Postgres, connected through the Vercel Marketplace (`DATABASE_URL` is injected automatically)
+- Pushes to `main` deploy automatically.
+
 ## Deploy to Vercel (5 minutes)
 
 1. **Import the repo**: vercel.com → *Add New → Project* → pick

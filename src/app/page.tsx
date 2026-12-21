@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Code2, Sparkles, ShieldCheck, Trophy, Users } from "lucide-react";
 import { Hero } from "@/components/Hero";
-import { IntroLoader } from "@/components/IntroLoader";
 import { Reveal } from "@/components/Reveal";
 import { RegisterSection } from "@/components/RegisterSection";
 import { BulbMark } from "@/components/Logo";
@@ -12,7 +11,6 @@ const pillarIcons = { code: Code2, users: Users, trophy: Trophy };
 export default function Home() {
   return (
     <main>
-      <IntroLoader />
       <Hero />
 
       {/* ABOUT */}

@@ -14,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import { benefits, event } from "@/config/event";
+import { Reveal } from "./Reveal";
 
 const methods = [
   { id: "jazzcash", label: "JazzCash" },
@@ -153,7 +154,8 @@ export function RegisterSection() {
     <section id="register" className="bg-stage py-20 text-white sm:py-24">
       <div className="page-width grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
         {/* intro */}
-        <div className="lg:sticky lg:top-10">
+        <Reveal variant="left" className="lg:sticky lg:top-10">
+        <div>
           <span className="kicker text-highlight">Your next big thing starts here</span>
           <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
             Bring the idea.
@@ -198,8 +200,10 @@ export function RegisterSection() {
             </p>
           </div>
         </div>
+        </Reveal>
 
         {/* form card */}
+        <Reveal variant="push" delay={140}>
         <div className="rounded-3xl bg-white p-6 text-ink shadow-lift sm:p-8">
           {done ? (
             <div className="text-center">
@@ -441,6 +445,7 @@ export function RegisterSection() {
             </>
           )}
         </div>
+        </Reveal>
       </div>
     </section>
   );

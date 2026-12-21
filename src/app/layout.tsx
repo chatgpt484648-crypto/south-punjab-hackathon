@@ -33,6 +33,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
+      <head>
+        <script
+          // mark JS as available before paint so reveal elements start hidden without a flash
+          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   );

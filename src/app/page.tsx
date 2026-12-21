@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Code2, Sparkles, ShieldCheck, Trophy, Users } from "lucide-react";
 import { Hero } from "@/components/Hero";
+import { Reveal } from "@/components/Reveal";
 import { RegisterSection } from "@/components/RegisterSection";
 import { BulbMark } from "@/components/Logo";
 import { event, faqs, pillars, prizeCard, rulesCard } from "@/config/event";
@@ -15,25 +16,30 @@ export default function Home() {
       {/* ABOUT */}
       <section id="about" className="page-width py-20 sm:py-24">
         <div className="grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
-          <div>
-            <span className="kicker text-violet">A city full of possibilities</span>
-            <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.03] tracking-tight text-ink sm:text-5xl">
-              Small city. <span className="text-violet">Big ideas.</span>
-            </h2>
-          </div>
-          <p className="text-[14.5px] leading-relaxed text-muted lg:pb-2">
-            More than a coding event. A meeting point for creativity, collaboration, and the next generation of
-            changemakers.
-          </p>
+          <Reveal variant="up">
+            <div>
+              <span className="kicker text-violet">A city full of possibilities</span>
+              <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.03] tracking-tight text-ink sm:text-5xl">
+                Small city. <span className="text-violet">Big ideas.</span>
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal variant="up" delay={140}>
+            <p className="text-[14.5px] leading-relaxed text-muted lg:pb-2">
+              More than a coding event. A meeting point for creativity, collaboration, and the next generation of
+              changemakers.
+            </p>
+          </Reveal>
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {pillars.map((p) => {
+          {pillars.map((p, index) => {
             const Icon = pillarIcons[p.icon as keyof typeof pillarIcons];
             return (
+              <Reveal key={p.num} variant="push" delay={index * 120}>
               <article
                 key={p.num}
-                className="group rounded-3xl border border-ink/10 bg-white p-7 transition hover:-translate-y-0.5 hover:border-violet/30 hover:shadow-soft"
+                className="group h-full rounded-3xl border border-ink/10 bg-white p-7 transition hover:-translate-y-0.5 hover:border-violet/30 hover:shadow-soft"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet/10 text-violet transition group-hover:bg-violet group-hover:text-white">
@@ -44,6 +50,7 @@ export default function Home() {
                 <h3 className="mt-5 font-heading text-lg font-bold text-ink">{p.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{p.text}</p>
               </article>
+              </Reveal>
             );
           })}
         </div>
@@ -54,7 +61,8 @@ export default function Home() {
 
       {/* RULES + PRIZES */}
       <section className="page-width grid gap-4 py-20 sm:py-24 lg:grid-cols-2">
-        <div id="rules" className="scroll-mt-24 rounded-3xl border border-ink/10 bg-white p-8">
+        <Reveal variant="left" className="h-full">
+        <div id="rules" className="h-full scroll-mt-24 rounded-3xl border border-ink/10 bg-white p-8">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet/10 text-violet">
             <ShieldCheck size={21} />
           </span>
@@ -65,8 +73,10 @@ export default function Home() {
             <Sparkles size={12} /> {rulesCard.tag}
           </span>
         </div>
+        </Reveal>
 
-        <div id="prizes" className="scroll-mt-24 rounded-3xl border border-violet/20 bg-stage p-8 text-white">
+        <Reveal variant="push" delay={120} className="h-full">
+        <div id="prizes" className="h-full scroll-mt-24 rounded-3xl border border-violet/20 bg-stage p-8 text-white">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-highlight/20 text-highlight">
             <Trophy size={21} />
           </span>
@@ -96,10 +106,12 @@ export default function Home() {
             Entry fee {event.currency} {event.fee.toLocaleString()} per participant · certificates for everyone
           </p>
         </div>
+        </Reveal>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="page-width grid gap-10 pb-24 lg:grid-cols-[0.85fr_1.15fr]">
+        <Reveal variant="up">
         <div>
           <span className="kicker text-violet">A few things you might be wondering</span>
           <h2 className="mt-3 font-heading text-4xl font-extrabold leading-[1.03] tracking-tight text-ink sm:text-5xl">
@@ -109,15 +121,18 @@ export default function Home() {
           </h2>
           <p className="mt-4 text-[14px] text-muted">Everything you need to take the first step.</p>
         </div>
+        </Reveal>
         <div className="space-y-3">
-          {faqs.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-ink/10 bg-white px-5 py-4 open:shadow-soft">
+          {faqs.map((f, i) => (
+            <Reveal key={f.q} variant="push" delay={Math.min(i * 90, 360)}>
+            <details className="group rounded-2xl border border-ink/10 bg-white px-5 py-4 open:shadow-soft">
               <summary className="flex items-center justify-between gap-4 font-heading text-[15px] font-bold text-ink">
                 {f.q}
                 <ChevronDown size={18} className="faq-chevron shrink-0 text-violet transition" />
               </summary>
               <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">{f.a}</p>
             </details>
+            </Reveal>
           ))}
         </div>
       </section>
